@@ -1,10 +1,22 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useState } from "react";
 import useHooks from "../../Hook/useHooks";
 import AppCard from "../../AppCard/AppCard";
+import AppError from "../ErrorPages/AppError";
 
 const Apps = () => {
   const { appsData } = useHooks();
-
+  const [search, setSearch] = useState("");
+  const trim = search.trim().toLocaleLowerCase();
+  const searchApp = trim
+    ? appsData.filter((app) => app.title.toLocaleLowerCase().includes(trim))
+    : appsData;
+  if (searchApp.length === 0) {
+    return (
+      <div>
+        <AppError></AppError>
+      </div>
+    );
+  }
   return (
     <div className="container mx-auto">
       <div className="text-center my-8">
@@ -14,15 +26,23 @@ const Apps = () => {
         </p>
       </div>
       <div className="flex justify-between items-center my-10">
-        <h1>(30)Apps found</h1>
+        <h1>
+          <span>({searchApp.length}) </span>Apps found
+        </h1>
         <label>
-          <input type="search" placeholder="search" className="input" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            type="search"
+            placeholder="search"
+            className="input"
+          />
         </label>
       </div>
-      <div className="grid grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
         <Suspense fallback={<p>Loading...</p>}>
-          {appsData.map((app) => (
-            <AppCard key={app} app={app}></AppCard>
+          {searchApp.map((app) => (
+            <AppCard key={app.id} app={app}></AppCard>
           ))}
         </Suspense>
       </div>

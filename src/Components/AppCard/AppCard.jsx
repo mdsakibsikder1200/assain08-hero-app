@@ -8,7 +8,7 @@ const AppCard = ({ app }) => {
     <Link to={`/appDetails/${id}`}>
       <div className="bg-white shadow transition-transform duration-200 hover:-translate-y-2 hover:shadow-lg focus:outline-none">
         <div className="p-4">
-          <img src={image} className="h-[200px] w-[300px] pl-5 rounded-2xl" />
+          <img src={image} className="h-[200px] w-[300px] pl-4 rounded-2xl" />
           <h1 className="text-2xl">{title}</h1>
           <div className="flex justify-between">
             <div className="flex items-center rounded-lg py-[2px] px-2 gap-1 text-green-600 bg-gray-300">
