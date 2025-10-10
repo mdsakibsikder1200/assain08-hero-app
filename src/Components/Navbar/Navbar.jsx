@@ -87,7 +87,7 @@ const Navbar = () => {
       <div className="navbar-end">
         <a
           className="btn bg-purple-700 hover:bg-purple-500"
-          href="https://github.com/"
+          href="https://github.com/mdsakibsikder1200"
         >
           <IoLogoGithub />
           Contribute
